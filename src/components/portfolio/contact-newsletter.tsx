@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Calendar,
+  Check,
   CheckCircle2,
+  Copy,
   Mail,
   Send,
 } from "lucide-react";
@@ -22,6 +24,23 @@ export function ContactNewsletter({ settings }: { settings: SiteSettings }) {
   const [budgetRange, setBudgetRange] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    settings.email
+  )}&su=${encodeURIComponent("Project Brief / Inquiry — Nasrin Akther")}`;
+
+  async function handleCopyEmail(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(settings.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${settings.email}`;
+    }
+  }
 
   useEffect(() => {
     const onTrackSelect = (e: Event) => {
@@ -219,10 +238,12 @@ export function ContactNewsletter({ settings }: { settings: SiteSettings }) {
                   />
                 </a>
 
-                {/* 2. Direct Email Card (Clean Mail Icon — No Raw Email Exposed) */}
+                {/* 2. Direct Email Card (Opens Gmail Compose Directly + 1-Click Copy, No Raw Email Exposed) */}
                 <a
-                  href={`mailto:${settings.email}`}
-                  className="group flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-raised)]"
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-raised)]"
                 >
                   <div className="flex items-center gap-3.5">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-raised)] text-[var(--accent-soft)]">
@@ -233,14 +254,42 @@ export function ContactNewsletter({ settings }: { settings: SiteSettings }) {
                         Direct Email
                       </p>
                       <p className="text-[12.5px] text-[var(--text-muted)]">
-                        For job invites, briefs &amp; retainer inquiries
+                        {emailCopied
+                          ? "Email address copied to clipboard"
+                          : "For job invites, briefs & retainer inquiries"}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
-                    strokeWidth={1.6}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      title="Copy email address"
+                      className="inline-flex h-8 items-center gap-1 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-raised)]/80 px-2.5 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      {emailCopied ? (
+                        <>
+                          <Check
+                            className="h-3.5 w-3.5 text-[var(--live-green)]"
+                            strokeWidth={2}
+                          />
+                          <span className="text-[var(--live-green)]">
+                            Copied
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" strokeWidth={1.6} />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                      strokeWidth={1.6}
+                    />
+                  </div>
                 </a>
 
                 {/* 3. WhatsApp Card (Authentic WhatsApp Brand Icon — No Raw Phone Number Shown) */}
