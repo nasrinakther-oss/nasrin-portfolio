@@ -6,7 +6,6 @@ import {
   Calendar,
   CheckCircle2,
   Mail,
-  MessageSquare,
   Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -194,79 +193,88 @@ export function ContactNewsletter({ settings }: { settings: SiteSettings }) {
               </p>
 
               <div className="mt-6 space-y-3">
+                {/* 1. Calendly Booking Card */}
                 <a
                   href={settings.calendly_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 transition-colors hover:bg-[var(--bg-raised)]"
+                  className="group flex items-center justify-between rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-raised)]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Calendar
-                      className="h-4 w-4 text-[var(--accent-soft)]"
-                      strokeWidth={1.5}
-                    />
+                  <div className="flex items-center gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--accent)]/35 bg-[var(--accent-tint)] text-[var(--accent)]">
+                      <Calendar className="h-4.5 w-4.5" strokeWidth={1.7} />
+                    </span>
                     <div>
-                      <p className="text-[14px] font-medium text-[var(--text-primary)]">
+                      <p className="text-[14.5px] font-medium text-[var(--text-primary)]">
                         Schedule on Calendly
                       </p>
-                      <p className="text-[12px] text-[var(--text-muted)]">
-                        One-on-one intro call · US &amp; UK friendly hours
+                      <p className="text-[12.5px] text-[var(--text-muted)]">
+                        Book a 15-min intro call · US &amp; UK friendly hours
                       </p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[var(--text-muted)]"
-                    strokeWidth={1.5}
+                    className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                    strokeWidth={1.6}
                   />
                 </a>
 
+                {/* 2. Direct Email Card (Clean Mail Icon — No Raw Email Exposed) */}
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex items-center justify-between rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                  className="group flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-raised)]"
                 >
-                  <div className="flex items-center gap-3">
-                    <Mail
-                      className="h-4 w-4 text-[var(--text-muted)]"
-                      strokeWidth={1.5}
-                    />
+                  <div className="flex items-center gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-raised)] text-[var(--accent-soft)]">
+                      <Mail className="h-4.5 w-4.5" strokeWidth={1.7} />
+                    </span>
                     <div>
-                      <p className="text-[14px] font-medium text-[var(--text-primary)]">
-                        {settings.email}
+                      <p className="text-[14.5px] font-medium text-[var(--text-primary)]">
+                        Direct Email
                       </p>
-                      <p className="text-[12px] text-[var(--text-muted)]">
-                        Direct email for job invites &amp; briefs
+                      <p className="text-[12.5px] text-[var(--text-muted)]">
+                        For job invites, briefs &amp; retainer inquiries
                       </p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[var(--text-muted)]"
-                    strokeWidth={1.5}
+                    className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                    strokeWidth={1.6}
                   />
                 </a>
 
+                {/* 3. WhatsApp Card (Authentic WhatsApp Brand Icon — No Raw Phone Number Shown) */}
                 <a
                   href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                  className="group flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--live-green)]/60 hover:bg-[var(--bg-raised)]"
                 >
-                  <div className="flex items-center gap-3">
-                    <MessageSquare
-                      className="h-4 w-4 text-[var(--text-muted)]"
-                      strokeWidth={1.5}
-                    />
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[#25D366]/35 bg-[#25D366]/12 text-[#25D366]"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-5 w-5 fill-current"
+                        aria-hidden="true"
+                      >
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.75.98 1-3.65-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                      </svg>
+                    </span>
                     <div>
-                      <p className="font-mono text-[14px] tabular-nums text-[var(--text-primary)]">
-                        {settings.whatsapp}
+                      <p className="text-[14.5px] font-medium text-[var(--text-primary)]">
+                        Chat on WhatsApp
                       </p>
-                      <p className="text-[12px] text-[var(--text-muted)]">
-                        WhatsApp · {settings.location_label}
+                      <p className="text-[12.5px] text-[var(--text-muted)]">
+                        Quick messages · {settings.location_label}
                       </p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[var(--text-muted)]"
-                    strokeWidth={1.5}
+                    className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#25D366]"
+                    strokeWidth={1.6}
                   />
                 </a>
               </div>

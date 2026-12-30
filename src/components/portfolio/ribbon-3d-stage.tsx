@@ -796,18 +796,6 @@ export function Ribbon3DStage({ videos }: { videos: ProjectItem[] }) {
                     ))}
                   </div>
                 </div>
-
-                {activeVideo.external_link ? (
-                  <a
-                    href={activeVideo.external_link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] hover:text-[var(--text-primary)]"
-                  >
-                    <span>Open Drive folder</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                  </a>
-                ) : null}
               </div>
             </div>
           ) : null}

@@ -33,15 +33,6 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
               </a>
             </Magnet>
-            <a
-              href={settings.master_drive_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#8BB9D9]/35 bg-[#082745]/75 px-5 py-3 text-[14px] font-medium text-[#F2F7FB] backdrop-blur-sm transition-colors hover:border-[#8BB9D9]/65 hover:bg-[#0E3357]"
-            >
-              <span>Open Drive Archive</span>
-              <ArrowUpRight className="h-4 w-4 text-[#8BB9D9]" strokeWidth={1.6} />
-            </a>
           </div>
         </div>
 

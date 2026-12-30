@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import {
   Reveal,
   UNSLOP_EASE,
@@ -219,13 +219,7 @@ function FidelityProofBand() {
   );
 }
 
-export function WorkGallery({
-  images,
-  masterDriveUrl,
-}: {
-  images: ProjectItem[];
-  masterDriveUrl: string;
-}) {
+export function WorkGallery({ images }: { images: ProjectItem[] }) {
   const [activeCriterion, setActiveCriterion] =
     useState<ImageCategory>("ad-creatives");
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -274,15 +268,6 @@ export function WorkGallery({
               <p className="text-[14px] text-[var(--text-secondary)] md:text-right">
                 {currentMeta.subtitle}
               </p>
-              <a
-                href={masterDriveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                <span>Open complete Drive archive</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-              </a>
             </div>
           </div>
         </Reveal>
@@ -387,28 +372,6 @@ export function WorkGallery({
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {/* Clean link to full 43-scene Drive folder without duplicating the 3 images already above */}
-        {activeCriterion === "model-character" ? (
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-card)]/65 px-5 py-4">
-            <p className="text-[13.5px] text-[var(--text-secondary)]">
-              Showing 3 highlights from the full{" "}
-              <span className="font-medium text-[var(--text-primary)]">
-                43-scene multi-angle character lock study
-              </span>
-              .
-            </p>
-            <a
-              href="https://drive.google.com/drive/folders/1hzqKeGR8mVLrv6A5S0Pa39GToIGMOQvW"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] hover:text-[var(--text-primary)]"
-            >
-              <span>Inspect all 43 scenes</span>
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-            </a>
-          </div>
-        ) : null}
       </div>
 
       {/* Full-Resolution Image Lightbox */}
@@ -470,17 +433,6 @@ export function WorkGallery({
                       </span>
                     ))}
                   </div>
-                  {activeProject.external_link ? (
-                    <a
-                      href={activeProject.external_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] hover:text-[var(--text-primary)]"
-                    >
-                      <span>Open original folder in Drive</span>
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </a>
-                  ) : null}
                 </div>
               </div>
             </div>

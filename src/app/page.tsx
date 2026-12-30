@@ -35,14 +35,8 @@ export default async function HomePage() {
       <main id="main-content" className="relative z-10">
         <HeroSection settings={settings} />
         <Ribbon3DStage videos={videoProjects} />
-        <VideoShowcase
-          videos={videoProjects}
-          masterDriveUrl={settings.master_drive_url}
-        />
-        <WorkGallery
-          images={imageProjects}
-          masterDriveUrl={settings.master_drive_url}
-        />
+        <VideoShowcase videos={videoProjects} />
+        <WorkGallery images={imageProjects} />
         <ServicesWorkflow />
         <TestimonialsSection />
         <PricingFaq faqs={faqs} settings={settings} />

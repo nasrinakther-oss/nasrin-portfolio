@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Film, Play } from "lucide-react";
+import { Film, Play } from "lucide-react";
 import {
   Reveal,
   UNSLOP_EASE,
@@ -160,13 +160,7 @@ function VideoCard({
   );
 }
 
-export function VideoShowcase({
-  videos,
-  masterDriveUrl,
-}: {
-  videos: ProjectItem[];
-  masterDriveUrl: string;
-}) {
+export function VideoShowcase({ videos }: { videos: ProjectItem[] }) {
   const [filter, setFilter] = useState<VideoFilterId>("featured");
   const [activeVideo, setActiveVideo] = useState<ProjectItem | null>(null);
 
@@ -218,15 +212,6 @@ export function VideoShowcase({
                 Hover any card for instant motion preview, or click to watch in
                 full HD with sound and full deliverables.
               </p>
-              <a
-                href={masterDriveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                <span>Open video archive in Drive</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-              </a>
             </div>
           </div>
         </Reveal>
@@ -369,17 +354,6 @@ export function VideoShowcase({
                       </span>
                     ))}
                   </div>
-                  {activeVideo.external_link ? (
-                    <a
-                      href={activeVideo.external_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-soft)] hover:text-[var(--text-primary)]"
-                    >
-                      <span>Open original folder in Drive</span>
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </a>
-                  ) : null}
                 </div>
               </div>
             </div>
