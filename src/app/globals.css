@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+/* Final Theme (Dark Default) — Midnight Navy (#031A31) + Glacier Blue (#8BB9D9) + Racing Red (#D62935) */
+:root,
+html[data-theme="dark"] {
+  --bg-deep: #021121;
+  --bg-page: #031a31;
+  --bg-stage: #05223e;
+  --bg-card: #082745;
+  --bg-raised: #0e3357;
+  --bg-media: #020e1c;
+  --border-hairline: rgba(139, 185, 217, 0.16);
+  --border-strong: rgba(139, 185, 217, 0.3);
+
+  --text-primary: #f2f7fb;
+  --text-secondary: #bdd7ea;
+  --text-muted: #7fa5c2;
+
+  --accent: #8bb9d9;
+  --accent-hover: #a7cde6;
+  --on-accent: #031a31;
+  --accent-soft: #8bb9d9;
+  --accent-tint: rgba(139, 185, 217, 0.16);
+  --accent-blob: rgba(139, 185, 217, 0.3);
+  --accent-blob-mid: rgba(24, 78, 124, 0.24);
+  --accent-cursor: rgba(139, 185, 217, 0.14);
+
+  --cta-red: #d62935;
+  --cta-red-hover: #b81f2a;
+
+  --btn-contrast-bg: #f2f7fb;
+  --btn-contrast-text: #031a31;
+  --btn-contrast-hover: #ffffff;
+
+  --live-green: #34d399;
+  --danger: #ff5c66;
+  --grid-line: rgba(139, 185, 217, 0.06);
+  --hero-sig-color: #f2f7fb;
+  --hero-sig-shadow: 0 4px 22px rgba(3, 26, 49, 0.95);
+}
+
+/* Final Theme (Light) — Glacier Ice + Midnight Navy Ink (#031A31) + Racing Red (#D62935) */
+html[data-theme="light"] {
+  --bg-deep: #e2ecf4;
+  --bg-page: #f3f7fb;
+  --bg-stage: #dce7f0;
+  --bg-card: #ffffff;
+  --bg-raised: #eaf1f7;
+  --bg-media: #031a31;
+  --border-hairline: rgba(3, 26, 49, 0.12);
+  --border-strong: rgba(3, 26, 49, 0.24);
+
+  --text-primary: #031a31;
+  --text-secondary: #2b4a66;
+  --text-muted: #44617a;
+
+  --accent: #1e5f8f;
+  --accent-hover: #154970;
+  --on-accent: #ffffff;
+  --accent-soft: #1e5f8f;
+  --accent-tint: rgba(30, 95, 143, 0.12);
+  --accent-blob: rgba(139, 185, 217, 0.48);
+  --accent-blob-mid: rgba(30, 95, 143, 0.14);
+  --accent-cursor: rgba(139, 185, 217, 0.14);
+
+  --cta-red: #d62935;
+  --cta-red-hover: #b81d28;
+
+  --btn-contrast-bg: #031a31;
+  --btn-contrast-text: #ffffff;
+  --btn-contrast-hover: #0a2d52;
+
+  --live-green: #15803d;
+  --danger: #d62935;
+  --grid-line: rgba(3, 26, 49, 0.05);
+  --hero-sig-color: #031a31;
+  --hero-sig-shadow: 0 2px 14px rgba(243, 247, 251, 0.96);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed), Impact, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.font-signature {
+  font-family: var(--font-signature), Georgia, cursive;
+  font-weight: 400;
+}
+
+/* Seamless editorial portrait feathering — eliminates hard straight left/right/bottom crop lines & bottom-right pin */
+.portrait-edge-feather {
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 76% at 50% 41%,
+    #000 54%,
+    rgba(0, 0, 0, 0.8) 68%,
+    transparent 90%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 76% at 50% 41%,
+    #000 54%,
+    rgba(0, 0, 0, 0.8) 68%,
+    transparent 90%
+  );
+}
+
+@keyframes orb-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes orb-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+.hero-orb-a {
+  animation: orb-float-a 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-b {
+  animation: orb-float-b 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+.studio-grid-bg {
+  background-image: linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+/* Smooth animated nav underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Sumaia-inspired organic morphing circle + 40s orbital ring behind portrait */
+@keyframes portrait-morph {
+  0% {
+    border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    border-radius: 58% 42% 38% 62% / 55% 62% 38% 45%;
+    transform: rotate(12deg) scale(1.03);
+  }
+}
+
+@keyframes portrait-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portrait-morph-blob {
+  border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--accent-blob) 0%,
+    var(--accent-blob-mid) 46%,
+    transparent 74%
+  );
+  filter: blur(2px);
+  animation: portrait-morph 18s ease-in-out infinite alternate;
+  will-change: border-radius, transform;
+}
+
+/* React Bits Aurora Flowing Studio Waves (Midnight Navy + Glacier Blue + Racing Red) */
+@keyframes aurora-drift-a {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, 8%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-4%, 4%, 0) scale(1.03);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-10%, -8%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(5%, -4%, 0) scale(1.08);
+  }
+}
+
+.aurora-wave-a {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-blob) 0%,
+    transparent 68%
+  );
+  filter: blur(68px);
+  opacity: 0.72;
+  animation: aurora-drift-a 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aurora-wave-b {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-blob-mid) 0%,
+    transparent 68%
+  );
+  filter: blur(74px);
+  opacity: 0.85;
+  animation: aurora-drift-b 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* 21st.dev BorderBeam — crisp rotating edge light */
+@keyframes border-beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-ring {
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  overflow: hidden;
+}
+
+.border-beam-ring::before {
+  content: "";
+  position: absolute;
+  inset: -140%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    var(--accent-soft) 300deg,
+    rgba(242, 247, 251, 0.72) 338deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 5.5s linear infinite;
+}
+
+.portrait-orbital-ring {
+  animation: portrait-spin 40s linear infinite;
+  will-change: transform;
+}
+
+/* Smooth infinite client marquee */
+@keyframes marquee-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-slide 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .portrait-morph-blob,
+  .portrait-orbital-ring,
+  .aurora-wave-a,
+  .aurora-wave-b,
+  .border-beam-ring::before,
+  .marquee-track,
+  .hero-orb-a,
+  .hero-orb-b {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

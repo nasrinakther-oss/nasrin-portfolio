@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <clipPath id="na-brand-disc">
+      <circle cx="50" cy="50" r="46" />
+    </clipPath>
+    <mask id="na-brand-mask">
+      <rect x="0" y="0" width="100" height="100" fill="white" />
+      <path
+        d="M -4 62.8 L 11.8 62.8 Q 17.2 62.8 21.4 58.6 L 39.8 39.8 C 45.2 34.4 50 36.2 50 43.2 L 50 56.8 C 50 63.8 54.8 65.6 60.2 60.2 L 78.6 41.4 Q 82.8 37.2 88.2 37.2 L 104 37.2"
+        fill="none"
+        stroke="black"
+        stroke-width="13.4"
+        stroke-linecap="butt"
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+  <g clip-path="url(#na-brand-disc)" mask="url(#na-brand-mask)">
+    <path
+      d="M -10 -10 L 110 -10 L 110 37.2 L 88.2 37.2 Q 82.8 37.2 78.6 41.4 L 60.2 60.2 C 54.8 65.6 50 63.8 50 56.8 L 50 43.2 C 50 36.2 45.2 34.4 39.8 39.8 L 21.4 58.6 Q 17.2 62.8 11.8 62.8 L -10 62.8 Z"
+      fill="#8BB9D9"
+    />
+    <path
+      d="M -10 110 L 110 110 L 110 37.2 L 88.2 37.2 Q 82.8 37.2 78.6 41.4 L 60.2 60.2 C 54.8 65.6 50 63.8 50 56.8 L 50 43.2 C 50 36.2 45.2 34.4 39.8 39.8 L 21.4 58.6 Q 17.2 62.8 11.8 62.8 L -10 62.8 Z"
+      fill="#D62935"
+    />
+  </g>
+</svg>
